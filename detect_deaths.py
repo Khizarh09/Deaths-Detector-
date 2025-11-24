@@ -9,10 +9,10 @@ import re
 FRAME_FOLDER = r'D:\Works\Ai-Vod-Review-Modularity-Work\Deaths-Detector-\frames'
 DEATH_FOLDER = 'deaths'
 OUTPUT_FILE = r"D:\Works\Ai-Vod-Review-Modularity-Work\Deaths-Detector-\deaths.txt"
-FPS = 60  # Real FPS of the video (not how often frames were extracted)
+FPS = 30  # Real FPS of the video (not how often frames were extracted)
 
 # Detection thresholds
-MIN_FRAME_GAP = 60 * 2        # minimum 2 sec gap (60fps * 2) to avoid duplicates
+MIN_FRAME_GAP = 30 * 2        # minimum 2 sec gap (60fps * 2) to avoid duplicates
 
 # Path to Tesseract (update if needed)
 pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
@@ -33,7 +33,7 @@ frame_list = sorted(
     key=get_frame_number
 )
 
-def get_timestamp(frame_num, fps=60):
+def get_timestamp(frame_num, fps=30):
     total_seconds = frame_num / fps
     minutes = int(total_seconds // 60)
     seconds = int(total_seconds % 60)
