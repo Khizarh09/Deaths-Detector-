@@ -5,7 +5,7 @@ from moviepy.editor import VideoFileClip
 VIDEO_PATH = r"D:\Works\Ai-Vod-Review-Modularity-Work\Deaths-Detector-\gameplay.mp4"
 DEATH_EVENTS_FILE = r"D:\Works\Ai-Vod-Review-Modularity-Work\Deaths-Detector-\deaths.txt"
 OUTPUT_FOLDER = r"D:\Works\Ai-Vod-Review-Modularity-Work\Deaths-Detector-\clips"
-FPS = 60  # your video FPS
+FPS = 30  # your video FPS
 
 # ===== SETUP =====
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
@@ -32,7 +32,7 @@ for i, death_frame in enumerate(death_frames, start=1):
     start = max(center_time - 10, 0)  # 10 seconds before
     end = min(center_time, video_duration)  # up to event time
 
-    output_path = os.path.join(OUTPUT_FOLDER, f"death_clip_{i+130}.mp4")
+    output_path = os.path.join(OUTPUT_FOLDER, f"death_clip_{i}.mp4")
     subclip = clip.subclip(start, end)
     subclip.write_videofile(output_path, codec="libx264", audio=False)
     print(f"🎬 Saved: {output_path}")
